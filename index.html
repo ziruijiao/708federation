@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>708班联合会</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      padding: 56px 48px;
+      text-align: center;
+      max-width: 520px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 800;
+      color: #333333;
+      letter-spacing: 4px;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .divider {
+      width: 64px;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      margin: 24px auto 32px;
+    }
+
+    h4 {
+      font-size: 18px;
+      font-weight: 500;
+      color: #555555;
+      letter-spacing: 1px;
+    }
+
+    .qq-number {
+      color: #12b7f5;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      user-select: all;
+    }
+
+    .qq-number:hover {
+      text-decoration: underline;
+    }
+
+    .copy-tip {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #999999;
+      min-height: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 40px 24px;
+      }
+
+      h1 {
+        font-size: 30px;
+        letter-spacing: 2px;
+      }
+
+      h4 {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>708班联合会</h1>
+    <div class="divider"></div>
+    <h4>官方qq群：<span class="qq-number" id="qqGroup" title="点击复制群号">309210413</span></h4>
+    <p class="copy-tip" id="copyTip">点击群号可复制</p>
+  </main>
+
+  <script>
+    (function () {
+      var qq = document.getElementById('qqGroup');
+      var tip = document.getElementById('copyTip');
+      var groupNumber = '309210413';
+
+      qq.addEventListener('click', function () {
+        function showTip(text) {
+          tip.textContent = text;
+          setTimeout(function () {
+            tip.textContent = '点击群号可复制';
+          }, 2000);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(groupNumber).then(function () {
+            showTip('群号已复制：' + groupNumber);
+          }).catch(function () {
+            showTip('复制失败，请手动选择群号复制');
+          });
+        } else {
+          showTip('请手动选择群号复制');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
