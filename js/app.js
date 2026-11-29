@@ -1,5 +1,5 @@
 // ============================================================
-//  708班联合会 · 前端交互（路由 / 文章列表 / 详情 / 加密投稿）
+//  708班联合会 · 前端交互（路由 / 文章列表 / 详情）
 // ============================================================
 
 var currentZone = 'fun';          // 当前分区：fun=娱乐区, academic=学术区
@@ -69,7 +69,6 @@ function navigate(page, param) {
   if (page === 'home') renderHomeArticles();
   if (page === 'zone') setZone(currentZone);
   if (page === 'article-detail') renderArticleDetail(param);
-  if (page === 'submit') initSubmit();
 }
 
 // ---------- 首页最新文章 ----------
@@ -197,82 +196,6 @@ function renderArticleDetail(index) {
     + '<div class="article-body">' + bodyHtml + '</div>';
 }
 
-// ---------- 投稿 ----------
-function initSubmit() {
-  var dateEl = document.getElementById('submitDate');
-  if (dateEl && !dateEl.value) {
-    var t = new Date();
-    dateEl.value = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
-  }
-  var cb = document.getElementById('agreeCheck');
-  if (cb) cb.checked = false;
-  var box = document.getElementById('submitResult');
-  if (box) { box.textContent = ''; box.classList.remove('show'); }
-  toggleSubmitActions();
-}
-
-function toggleSubmitActions() {
-  var cb = document.getElementById('agreeCheck');
-  var checked = !!(cb && cb.checked);
-  document.getElementById('submitActions').style.display = checked ? 'flex' : 'none';
-  document.getElementById('submitEmailHint').style.display = checked ? 'block' : 'none';
-  if (!checked) {
-    var box = document.getElementById('submitResult');
-    if (box) { box.classList.remove('show'); box.textContent = ''; }
-  }
-}
-
-function selectedZone() {
-  var r = document.querySelector('input[name="submitZone"]:checked');
-  return (r && r.value === 'academic') ? 'academic' : 'fun';
-}
-
-function generateSubmitCode() {
-  var title = document.getElementById('submitTitle').value.trim();
-  var date = document.getElementById('submitDate').value.trim();
-  var content = document.getElementById('submitContent').value;
-  var author = document.getElementById('submitAuthor').value.trim();
-
-  if (!title) { alert('请填写文章标题'); return; }
-  if (!content.trim()) { alert('文章内容不能为空'); return; }
-
-  var zone = selectedZone();
-  var box = document.getElementById('submitResult');
-  box.textContent = '正在生成加密文本...';
-  box.classList.add('show');
-
-  var payload = { zone: zone, title: title, date: date, content: content, author: author, t: Date.now() };
-
-  function finish(key) {
-    try {
-      var code = JZR.encrypt(payload, key);
-      box.textContent = code;
-      box.classList.add('show');
-    } catch (e) {
-      box.textContent = '生成失败：' + e.message;
-      box.classList.add('show');
-    }
-  }
-
-  fetch('key.txt', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-    .then(function (k) { finish((k || '').trim() || JZR.DEFAULT_KEY); })
-    .catch(function () { finish(JZR.DEFAULT_KEY); });
-}
-
-function copySubmitCode() {
-  var box = document.getElementById('submitResult');
-  if (!box.classList.contains('show') || box.textContent.indexOf('JZR1:') !== 0) {
-    alert('请先生成有效的加密文本');
-    return;
-  }
-  var label = selectedZone() === 'academic' ? '学术区' : '娱乐区';
-  navigator.clipboard.writeText(box.textContent).then(function () {
-    alert('加密文本已复制！请发送到 zirui@goodemail.de5.net，邮件标题注明「投稿-' + label + '」。');
-  }).catch(function () {
-    alert('复制失败，请手动选择文本复制');
-  });
-}
 
 // ---------- 页脚复制 QQ 群号 ----------
 function copyQQ() {
