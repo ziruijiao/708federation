@@ -59,6 +59,12 @@
         continue;
       }
 
+      if (/^(-{3,}|\*{3,}|_{3,})\s*$/.test(trimmed)) {
+        html.push('<hr>');
+        i += 1;
+        continue;
+      }
+
       if (/^>\s?/.test(trimmed)) {
         var quoteLines = [];
         while (i < lines.length && /^>\s?/.test(lines[i].trim())) {
